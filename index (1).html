@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. // Personal OS Interface</title>
+  <style>
+    :root {
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.2);
+      --bg: #040914;
+      --panel: rgba(8, 20, 38, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 65%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: #e0f7ff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cyan-dim);
+      padding-bottom: 12px;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hud-center {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .arc-ring {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 2px dashed var(--cyan);
+      box-shadow: 0 0 30px var(--cyan-dim), inset 0 0 30px var(--cyan-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 25s linear infinite;
+      position: relative;
+    }
+
+    .arc-ring::before {
+      content: "";
+      position: absolute;
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 240, 255, 0.5);
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      animation: spin-reverse 10s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-reverse {
+      100% { transform: rotate(-360deg); }
+    }
+
+    .core-title {
+      position: absolute;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--cyan);
+      text-shadow: 0 0 12px var(--cyan);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #8ab8c7;
+      letter-spacing: 1.5px;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--cyan-dim);
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: #6b99a8;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>SYS // MARK VII INTERFACE</div>
+    <div class="status-badge">
+      <span class="pulse"></span>
+      <span>J.A.R.V.I.S. ONLINE</span>
+    </div>
+    <div id="clock">00:00:00</div>
+  </header>
+
+  <main class="hud-center">
+    <div class="arc-ring"></div>
+    <div class="core-title">J.A.R.V.I.S.</div>
+    <p class="subtitle">VOICE LINK READY — TAP THE WIDGET BELOW TO INITIATE</p>
+  </main>
+
+  <footer>
+    <div>AGENT ID: agent_4901ma2163m1fxavn6aq27ythfzw</div>
+    <div>VOICE PROTOCOL: ELEVEN_V3</div>
+  </footer>
+
+  <!-- ElevenLabs Conversational AI Widget -->
+  <elevenlabs-convai agent-id="agent_4901ma2163m1fxavn6aq27ythfzw"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
